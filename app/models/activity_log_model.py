@@ -1,5 +1,5 @@
 from app.extensions import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 class ActivityLog(db.Model):
     __tablename__ = "activity_logs"
@@ -9,7 +9,7 @@ class ActivityLog(db.Model):
     user_id = db.Column(db.Integer,db.ForeignKey("users.user_id"),nullable = False)
     action = db.Column(db.String(100),nullable = False)
     details = db.Column(db.Text)
-    created_at = db.Column(db.DateTime,default=datetime.utcnow)
+    created_at = db.Column(db.DateTime,default=datetime.now(timezone.utc))
     
     task = db.relationship("Task")
     user = db.relationship("User")

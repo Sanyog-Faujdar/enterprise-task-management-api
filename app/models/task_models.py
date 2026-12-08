@@ -1,5 +1,5 @@
 from app.extensions import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 class Task(db.Model):
     __tablename__ = "tasks"
@@ -10,7 +10,7 @@ class Task(db.Model):
     description = db.Column(db.Text)
     status = db.Column(db.String(20),nullable = False,default = "created")
     project_head_id = db.Column(db.Integer,db.ForeignKey("users.user_id"),nullable=True)
-    created_at = db.Column(db.DateTime,default = datetime.utcnow)
+    created_at = db.Column(db.DateTime,default = datetime.now(timezone.utc))
     deadline = db.Column(db.Date,nullable = False)
     is_deleted = db.Column(db.Boolean, default=False, nullable=False)
     deleted_at = db.Column(db.DateTime)

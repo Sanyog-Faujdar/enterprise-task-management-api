@@ -1,5 +1,5 @@
 from app.extensions import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 class User(db.Model):
     __tablename__ = "users"
@@ -8,7 +8,7 @@ class User(db.Model):
     name = db.Column(db.String(50),nullable=False)
     email = db.Column(db.String(50),nullable=False,unique = True)
     password = db.Column(db.String(500),nullable = False) 
-    created_at = db.Column(db.DateTime,default = datetime.utcnow)
+    created_at = db.Column(db.DateTime,default = datetime.now(timezone.utc))
     role = db.Column(db.String(50),nullable=False,default="member")
     
     ROLE_ADMIN = "admin"

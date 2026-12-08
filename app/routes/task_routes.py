@@ -5,7 +5,7 @@ from app.models.task_models import Task
 from app.models.user_models import User
 from app.models.task_assignment_model import TaskAssignment
 from app.models.activity_log_model import ActivityLog
-from datetime import datetime , date
+from datetime import datetime , date, timezone
 from app.utils.activity_logger import create_log
 from app.services.dashboard_service import get_head_dashboard , get_member_dashboard , get_admin_dashboard
 from app.docs.task_docs import create_task_docs,assign_head_docs,assign_member_docs,get_tasks_docs,get_task_docs,task_modification_docs,delete_task_docs,restore_task_docs
@@ -134,7 +134,7 @@ def put_tasks(task_id):
         if not is_head:
             return {"message":"forbidden"},403
         if "status" in data:
-            if data["status"] not in Task.VALID_STATUSES:
+            if data["status"] not in VALID_STATUSES:
                 return{"message":"not valid status"},400
             if task.status != data["status"]:
                 old_status = task.status
@@ -149,12 +149,12 @@ def put_tasks(task_id):
         if not is_assigned:
             return {"message":"forbidden"},403
         if "status" in data:
-            if data["status"] not in Task.VALID_STATUSES:
+            if data["status"] not in VALID_STATUSES:
                 return{"message":"not valid status"},400
             if task.status != data["status"]:
                 old_status = task.status
                 task.status = data["status"]
-                create_log(task.task_id,current_user_id,ActivityLog.ACTION_STATUS_UPDATED,f"Status changed from {old_status} to {task.status}")
+                create_log(task.task_id,current_user_id,ActivityLog.ACTION_STATUS,f"Status changed from {old_status} to {task.status}")
     db.session.commit()
     return {"task_id":task.task_id,
         "title": task.title,
@@ -184,7 +184,7 @@ def delete_task(task_id):
     #soft delete
     task.is_deleted = True
     task.deleted_by = current_user_id
-    task.deleted_at = datetime.utcnow()
+    task.deleted_at = datetime.now()
     create_log(task.task_id,current_user_id,ActivityLog.ACTION_DELET,f"task move to recycle bin")
     db.session.commit()
     return {"message":"task moved to recycle bin",

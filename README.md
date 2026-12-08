@@ -1,396 +1,195 @@
-# Enterprise Task Management API
+# Banking Management API
 
-A production-ready **RESTful Task Management API** built with **Flask**, **PostgreSQL**, and **JWT Authentication**. The application enables organizations to manage projects, assign tasks, control user permissions through Role-Based Access Control (RBAC), and track task activities securely.
+A backend banking application built with **FastAPI, Python, PostgreSQL and SQLAlchemy**. It provides secure authentication, customer onboarding, account management, and banking transactions through REST APIs.
 
-The API is containerized using Docker, documented with Swagger, and deployed on Railway using Gunicorn.
+## Overview
 
----
+The Banking Management API demonstrates backend engineering concepts used in financial applications, including authentication, role-based access control, relational database design, transaction management, and database migrations.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| FastAPI | REST API framework |
+| PostgreSQL | Relational database |
+| SQLAlchemy | ORM and database operations |
+| Alembic | Database migrations |
+| JWT | Authentication |
+| Argon2 | Password hashing |
+| Pytest | Automated testing |
+| Docker | Containerization |
+| Swagger / OpenAPI | API documentation |
 
 ## Features
 
-### Authentication & Security
+### Authentication and Authorization
+- User registration and login
+- JWT-based authentication
+- Secure password hashing
+- Role-based access control
+- Protected API endpoints
 
-- User Registration
-- User Login
-- JWT Authentication
-- Password Hashing
-- Protected Routes
-- Role-Based Access Control (RBAC)
+### Customer Management
+- Customer profile creation and updates
+- Customer information management
+- KYC information and verification workflow
 
----
+### Account Management
+- Bank account creation
+- Account details and balance retrieval
+- Account status management
+- Account statements and PDF statements
 
-## User Roles
+### Banking Transactions
+- Deposits
+- Withdrawals
+- Account-to-account transfers
+- Transaction history
+- Transaction validation and balance checks
+- Transaction integrity and idempotency protections
 
-### Admin
+### Reporting
+- Monthly transaction reports
+- Account activity reports
 
-- Register users
-- View all users
-- Change user roles
-- Create tasks
-- Update tasks
-- Delete tasks (Soft Delete)
-- Restore deleted tasks
-- Assign Project Heads
-- View activity logs
-- Access dashboard analytics
+### Database Management
+- PostgreSQL integration
+- SQLAlchemy models and relationships
+- Alembic schema migrations
+- Database constraints and transaction handling
 
-### Project Head
+## Architecture
 
-- View assigned projects
-- Assign members to tasks
-- Update task details
-- Update task status
-- View project dashboard
+The application follows a modular backend structure.
 
-### Member
-
-- View assigned tasks
-- Update assigned task status
-
----
-
-## Task Workflow
-
-```
-Created
-   │
-   ▼
-Assigned
-   │
-   ▼
-In Progress
-   │
-   ▼
-Under Review
-   │
-   ▼
-Completed
-   │
-   ▼
-Closed
-```
-
----
-
-# Key Features
-
-- JWT Authentication
-- Role-Based Authorization
-- Task Management
-- Project Head Assignment
-- Member Assignment
-- Soft Delete & Restore
-- Dashboard APIs
-- Activity Logs
-- Swagger API Documentation
-- Database Migrations
-- Automatic Owner Seeding
-- Docker Support
-- Railway Deployment
-- Gunicorn Production Server
-
----
-
-# Tech Stack
-
-## Backend
-
-- Python 3.10
-- Flask
-
-## Database
-
-- PostgreSQL
-- SQLAlchemy ORM
-- Flask-Migrate (Alembic)
-
-## Authentication
-
-- Flask-JWT-Extended
-
-## API Documentation
-
-- Flasgger (Swagger UI)
-
-## Deployment
-
-- Docker
-- Gunicorn
-- Railway
-
----
-
-# Project Structure
-
-```
-enterprise-task-management-api
+```text
+banking-management-api/
 │
-├── app
-│   ├── docs
-│   ├── extensions
-│   ├── models
-│   ├── routes
-│   ├── services
-│   ├── utils
-│   └── config.py
+├── app/
+│   ├── api/
+│   ├── core/
+│   ├── db/
+│   ├── models/
+│   ├── schemas/
+│   ├── services/
+│   └── main.py
 │
-├── migrations
-├── seed.py
-├── start.sh
-├── run.py
-├── Dockerfile
-├── docker-compose.yml
+├── migration/
+├── tests/
+├── frontend/
+├── alembic.ini
 ├── requirements.txt
+├── Dockerfile
+├── .env.example
 └── README.md
 ```
 
----
+Adjust this tree to match the actual directories in your repository.
 
-# Database Design
+## Installation
 
-## Users
-
-| Field | Description |
-|-------|-------------|
-| user_id | Primary Key |
-| name | User Name |
-| email | Unique Email |
-| password | Hashed Password |
-| role | Admin / Project Head / Member |
-| created_at | Account Creation Time |
-
----
-
-## Tasks
-
-| Field | Description |
-|-------|-------------|
-| task_id | Primary Key |
-| title | Task Title |
-| description | Task Description |
-| status | Current Status |
-| created_by | Task Creator |
-| project_head_id | Assigned Project Head |
-| deadline | Due Date |
-| created_at | Creation Time |
-| deleted_at | Soft Delete Timestamp |
-
----
-
-## Task Assignments
-
-| Field | Description |
-|-------|-------------|
-| assign_id | Primary Key |
-| task_id | Assigned Task |
-| member_id | Assigned Member |
-| assigned_at | Assignment Time |
-
----
-
-# API Endpoints
-
-## Authentication
-
-| Method | Endpoint |
-|--------|----------|
-| POST | `/register` |
-| POST | `/login` |
-| GET | `/profile` |
-
----
-
-## Users
-
-| Method | Endpoint |
-|--------|----------|
-| GET | `/users` |
-| POST | `/users/<user_id>/role` |
-
----
-
-## Tasks
-
-| Method | Endpoint |
-|--------|----------|
-| GET | `/tasks` |
-| GET | `/tasks/<task_id>` |
-| POST | `/tasks` |
-| PUT | `/tasks/<task_id>` |
-| DELETE | `/tasks/<task_id>` |
-| PATCH | `/tasks/<task_id>/restore` |
-| POST | `/tasks/<task_id>/assign-head` |
-| POST | `/tasks/<task_id>/assign-member` |
-
----
-
-## Dashboard
-
-| Method | Endpoint |
-|--------|----------|
-| GET | `/dashboard` |
-
----
-
-## Activity Logs
-
-| Method | Endpoint |
-|--------|----------|
-| GET | `/logs` |
-
----
-
-# Getting Started
-
-## Clone Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/enterprise-task-management-api.git
+git clone https://github.com/Sanyog-Faujdar/banking-management-api.git
 
-cd enterprise-task-management-api
+cd banking-management-api
 ```
 
----
+### 2. Install dependencies
 
-## Create Virtual Environment
+Using uv:
 
 ```bash
-python -m venv venv
+uv sync
 ```
 
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
-### Linux / macOS
-
-```bash
-source venv/bin/activate
-```
-
----
-
-## Install Dependencies
+Or using pip:
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
+### 3. Configure environment variables
 
-## Configure Environment Variables
+Create a `.env` file using `.env.example`.
 
-Create a `.env` file.
+Configure your PostgreSQL connection and application secrets.
 
-```env
-DATABASE_URL=
+Never commit `.env` or expose database credentials.
 
-SECRET_KEY=
-
-JWT_SECRET_KEY=
-
-OWNER_NAME=
-
-OWNER_EMAIL=
-
-OWNER_PASSWORD=
-```
-
----
-
-## Run Database Migrations
+### 4. Run database migrations
 
 ```bash
-flask --app run.py db upgrade
+uv run alembic upgrade head
 ```
 
----
+Only run this against a database that has been correctly configured and whose existing schema and migration history have been checked.
 
-## Seed Owner Account
+### 5. Start the application
 
 ```bash
-python seed.py
+uv run uvicorn app.main:app --reload
 ```
 
----
+Open the API documentation:
 
-## Run Application
+```text
+http://127.0.0.1:8000/docs
+```
+
+## Testing
+
+Run the regular automated tests:
 
 ```bash
-python run.py
+uv run pytest -v tests --ignore=tests/test_transactions_postgres.py
 ```
 
----
+Previously recorded regular test result:
 
-# Docker
+- 68 tests passed.
+- PostgreSQL-specific concurrency tests are maintained separately.
 
-Build and start the application.
+For the PostgreSQL concurrency tests, configure `BANKING_TEST_DATABASE_URL` to point to a dedicated test database before running:
 
 ```bash
-docker compose up --build
+uv run pytest -v tests/test_transactions_postgres.py
 ```
 
----
+Do not run concurrency tests against a production database.
 
-# Production Startup
+## Database Verification
 
-When deployed, the application automatically:
+For a database-backed demonstration, document the actual results of:
 
-- Runs pending database migrations
-- Creates the default owner account (if it does not exist)
-- Starts the application using Gunicorn
+- Alembic migration history and current revision
+- Database table creation
+- Customer registration and KYC workflow
+- Account creation
+- Deposit, withdrawal and transfer operations
+- Account balance verification
+- Transaction ledger verification
+- PostgreSQL concurrency tests
 
----
+Add screenshots or terminal output after you have independently verified each result.
 
-# API Documentation
+## Security Considerations
 
-Swagger UI
+- JWT-protected endpoints
+- Password hashing
+- Role-based authorization
+- Database constraints
+- Transaction integrity
+- Environment-based configuration
 
-```
-/apidocs/
-```
+This project is intended as an educational backend engineering demonstration, not a production banking system.
 
-Example
-
-```
-https://your-domain.up.railway.app/apidocs/
-```
-
----
-
-# Live Demo
-
-**Application**
-
-```
-https://railway.com/project/1db794ba-2d70-404b-8f54-96719d4d534c?environmentId=e016a381-2709-43ee-af3e-82a9e7c1a767
-```
-
-**Swagger**
-
-```
-https://your-domain.up.railway.app/apidocs/
-```
-
----
-
-# Future Improvements
-
-- Email Notifications
-- File Attachments
-- Background Jobs
-- Redis Caching
-- WebSocket Notifications
-- GitHub Actions CI/CD
-- Unit & Integration Testing
-
----
-
-# Author
+## Author
 
 **Sanyog Faujdar**
 
 - GitHub: https://github.com/Sanyog-Faujdar
 - LinkedIn: https://www.linkedin.com/in/sanyog-faujdar/
+- LeetCode: https://leetcode.com/u/SANYOGsingh/
